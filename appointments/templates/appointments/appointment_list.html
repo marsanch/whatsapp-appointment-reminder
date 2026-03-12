@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Citas</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    {% extends "base.html" %}
+    {% block content %}
+    <div class="container">
+        <h1 class="mt-5">Citas Pendientes</h1>
+        <a class="btn btn-primary mb-3" href="/appointments/new/">Nueva cita</a>
+        <ul class="list-group">
+            {% for appointment in appointments %}
+                <li class="list-group-item">{{ appointment.client_name }} - {{ appointment.client_phone }} - {{ appointment.appointment_date }}</li>
+            {% empty %}
+                <li class="list-group-item">No hay citas pendientes.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endblock %}
+</body>
+</html>
